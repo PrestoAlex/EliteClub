@@ -101,8 +101,9 @@ export async function readMembership(walletAddress?: string): Promise<Membership
   let address = walletAddress
   if (!address) {
     try {
-      const { wallet } = await import('../hooks/useOPNetWallet')
-      address = wallet?.address
+      const { refreshWallet } = await import('../services/opnetWallet')
+      const state = await refreshWallet()
+      address = state.address
     } catch (error) {
       console.warn('[Membership] Could not get wallet address:', error)
     }

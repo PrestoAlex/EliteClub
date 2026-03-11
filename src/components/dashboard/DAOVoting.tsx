@@ -78,7 +78,7 @@ export default function DAOVoting() {
     try {
       const [proposalsData, membershipData] = await Promise.all([
         getAllProposals(),
-        readMembership(wallet.address).catch(() => null)
+        readMembership(wallet.address || undefined).catch(() => null)
       ])
       setProposals(proposalsData)
       setMembership(membershipData)
