@@ -29,10 +29,21 @@ export type GetProposalCount = CallResult<
     OPNetEvent<never>[]
 >;
 
+/**
+ * @description Represents the result of the getProposal function call.
+ */
+export type GetProposal = CallResult<
+    {
+        proposal: string;
+    },
+    OPNetEvent<never>[]
+>;
+
 // ------------------------------------------------------------------
 // ISimpleGovernanceContract
 // ------------------------------------------------------------------
 export interface ISimpleGovernanceContract extends IOP_NETContract {
     createProposal(title: string, description: string, duration: bigint): Promise<CreateProposal>;
     getProposalCount(): Promise<GetProposalCount>;
+    getProposal(): Promise<GetProposal>;
 }

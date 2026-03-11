@@ -38,6 +38,19 @@
                     "type": "UINT256"
                 }
             ]
+        },
+        {
+            "name": "getProposal",
+            "type": "View",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [],
+            "outputs": [
+                {
+                    "name": "proposal",
+                    "type": "STRING"
+                }
+            ]
         }
     ],
     "events": []

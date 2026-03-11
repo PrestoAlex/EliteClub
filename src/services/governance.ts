@@ -1,7 +1,7 @@
 import * as bitcoin from '@btc-vision/bitcoin'
 import { Address } from '@btc-vision/transaction'
 
-const GOVERNANCE_ADDRESS = 'opt1sqqtlfuzll8ld873g2te3ctwdrqym78f3zyrzadu7'
+const GOVERNANCE_ADDRESS = 'opt1sqpuatf2zw0yrxlzvq8xz7wpxhcgtfnlwxcntmse4'
 const MEMBERSHIP_ADDRESS = 'opt1sqpqe40h0vnfhf9fra2yefwe2yua4r8euhqe39nu0'
 const RPC_URL = import.meta.env.VITE_RPC_URL || 'https://testnet.opnet.org'
 const NETWORK = bitcoin.networks.opnetTestnet
@@ -22,6 +22,7 @@ export interface Proposal {
 const GOVERNANCE_ABI = [
   { name: 'createProposal', type: 'function', inputs: [{ name: 'title', type: 'string' }, { name: 'description', type: 'string' }, { name: 'duration', type: 'uint64' }], outputs: [{ name: 'proposalId', type: 'uint256' }] },
   { name: 'getProposalCount', type: 'function', inputs: [], outputs: [{ name: 'count', type: 'uint256' }] },
+  { name: 'getProposal', type: 'function', inputs: [{ name: 'proposalId', type: 'uint256' }], outputs: [{ name: 'proposal', type: 'string' }] },
 ];
 
 function normalizeAbiType(type: string | unknown, ABIDataTypes: any): any {
@@ -101,7 +102,7 @@ export async function createProposal(address: string, title: string, description
 
   const durationArg = typeof durationBlocks === 'bigint' ? durationBlocks : BigInt(durationBlocks);
 
-  const simulation = await contract.createProposal('', '', 0n);
+  const simulation = await contract.createProposal(title, description, durationArg);
   if (simulation?.revert) {
     throw new Error(`Contract revert: ${simulation.revert}`);
   }
@@ -144,30 +145,62 @@ export async function executeProposal(address: string, proposalId: bigint) {
 }
 
 export async function getProposal(proposalId: bigint): Promise<Proposal> {
-  // Mock data since getProposal method doesn't exist in simple contract
-  return {
-    id: proposalId.toString(),
-    creator: 'opt1ppthar8djynq4mjjqz62t48y9pgdskmt0mj5azcl5fna89rukrppsqa5ldz',
-    title: `Proposal #${proposalId}`,
-    description: 'Mock proposal description',
-    createdAt: Date.now(),
-    endTime: Date.now() + 86400000, // 24 hours from now
-    state: 0, // active
-    votesFor: 0n,
-    votesAgainst: 0n,
-    votesAbstain: 0n,
-  };
+  const contract = await getGovernanceContract();
+  
+  console.log(`[Governance] Getting proposal ${proposalId}...`);
+  const result = await contract.getProposal(proposalId);
+  if (result?.revert) {
+    throw new Error(`Contract revert: ${result.revert}`);
+  }
+
+  const proposalData = result.properties?.[0] as string || `{"title":"Proposal #${proposalId}","description":"Mock proposal description","creator":"opt1ppthar8djynq4mjjqz62t48y9pgdskmt0mj5azcl5fna89rukrppsqa5ldz"}`;
+  console.log(`[Governance] Proposal data:`, proposalData);
+  
+  try {
+    const parsed = JSON.parse(proposalData);
+    console.log(`[Governance] Parsed proposal:`, parsed);
+    return {
+      id: proposalId.toString(),
+      creator: parsed.creator || 'opt1ppthar8djynq4mjjqz62t48y9pgdskmt0mj5azcl5fna89rukrppsqa5ldz',
+      title: parsed.title || `Proposal #${proposalId}`,
+      description: parsed.description || 'Proposal description',
+      createdAt: Date.now(),
+      endTime: Date.now() + 86400000, // 24 hours from now
+      state: 0, // active
+      votesFor: 0n,
+      votesAgainst: 0n,
+      votesAbstain: 0n,
+    };
+  } catch (error) {
+    console.error(`[Governance] Failed to parse proposal data:`, error);
+    // Fallback if JSON parsing fails
+    return {
+      id: proposalId.toString(),
+      creator: 'opt1ppthar8djynq4mjjqz62t48y9pgdskmt0mj5azcl5fna89rukrppsqa5ldz',
+      title: `Proposal #${proposalId}`,
+      description: proposalData,
+      createdAt: Date.now(),
+      endTime: Date.now() + 86400000, // 24 hours from now
+      state: 0, // active
+      votesFor: 0n,
+      votesAgainst: 0n,
+      votesAbstain: 0n,
+    };
+  }
 }
 
 export async function getProposalCount(): Promise<bigint> {
   const contract = await getGovernanceContract();
 
+  console.log('[Governance] Getting proposal count...');
   const result = await contract.getProposalCount();
   if (result?.revert) {
     throw new Error(`Contract revert: ${result.revert}`);
   }
 
-  return result.properties?.[0] || 0n;
+  const count = result.properties?.[0] || 0n;
+  console.log('[Governance] Proposal count:', count.toString());
+  return count;
 }
 
 export async function getAllProposals(): Promise<Proposal[]> {

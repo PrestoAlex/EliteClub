@@ -102,6 +102,7 @@ async function main(): Promise<void> {
   const wasmPathByType: Record<string, string> = {
     membership: './build/MembershipContract.wasm',
     governance: './build/governance.wasm',
+    prediction: './build/PredictionMarketsContract.wasm',
   };
 
   const actualWasmPath = wasmPathByType[contractType] || wasmPath;

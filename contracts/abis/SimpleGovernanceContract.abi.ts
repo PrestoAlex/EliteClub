@@ -20,6 +20,13 @@ export const SimpleGovernanceContractAbi = [
         outputs: [{ name: 'count', type: ABIDataTypes.UINT256 }],
         type: BitcoinAbiTypes.Function,
     },
+    {
+        name: 'getProposal',
+        constant: true,
+        inputs: [],
+        outputs: [{ name: 'proposal', type: ABIDataTypes.STRING }],
+        type: BitcoinAbiTypes.Function,
+    },
     ...SimpleGovernanceContractEvents,
     ...OP_NET_ABI,
 ];

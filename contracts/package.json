@@ -7,12 +7,14 @@
     "build": "asc src/membership/index.ts --target release --config asconfig.json",
     "build:membership": "asc src/membership/index.ts --target release --config asconfig.json",
     "build:governance": "asc src/governance/index.ts --target release --config asconfig-governance.json",
+    "build:prediction": "asc src/prediction/index.ts --target release --config asconfig-prediction.json",
     "interact": "tsx interact.ts",
     "test:local": "tsx test-local.ts",
     "deploy:ts": "tsx deploy.ts",
     "deploy": "npm run build && npm run deploy:ts",
     "deploy:membership": "npm run build:membership && npm run deploy:ts",
-    "deploy:governance": "npm run build:governance && npm run deploy:ts"
+    "deploy:governance": "npm run build:governance && npm run deploy:ts",
+    "deploy:prediction": "npm run build:prediction && npm run deploy:ts"
   },
   "dependencies": {
     "@assemblyscript/loader": "^0.28.9",

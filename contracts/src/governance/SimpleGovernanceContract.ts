@@ -57,4 +57,54 @@ export class SimpleGovernanceContract extends OP_NET {
     response.writeU256(this.proposalCount.value);
     return response;
   }
+
+  @view()
+  @method('getProposal')
+  @returns({ name: 'proposal', type: ABIDataTypes.STRING })
+  public getProposal(calldata: Calldata): BytesWriter {
+    const proposalId = calldata.readU256();
+    
+    // Return mock data in better format - in real implementation, store proposal data
+    const response = new BytesWriter(512);
+    const mockData = `{"title":"Proposal #${proposalId.toString()}","description":"Mock proposal description","creator":"opt1ppthar8djynq4mjjqz62t48y9pgdskmt0mj5azcl5fna89rukrppsqa5ldz"}`;
+    response.writeStringWithLength(mockData);
+    return response;
+  }
+
+  // Add metadata methods for OP_NET compatibility
+  @view()
+  @method('name')
+  @returns({ name: 'name', type: ABIDataTypes.STRING })
+  public name(): BytesWriter {
+    const response = new BytesWriter(64);
+    response.writeStringWithLength("EliteClub Governance");
+    return response;
+  }
+
+  @view()
+  @method('symbol')
+  @returns({ name: 'symbol', type: ABIDataTypes.STRING })
+  public symbol(): BytesWriter {
+    const response = new BytesWriter(16);
+    response.writeStringWithLength("ELITE");
+    return response;
+  }
+
+  @view()
+  @method('decimals')
+  @returns({ name: 'decimals', type: ABIDataTypes.UINT8 })
+  public decimals(): BytesWriter {
+    const response = new BytesWriter(1);
+    response.writeU8(0);
+    return response;
+  }
+
+  @view()
+  @method('logo')
+  @returns({ name: 'logo', type: ABIDataTypes.STRING })
+  public logo(): BytesWriter {
+    const response = new BytesWriter(256);
+    response.writeStringWithLength("https://eliteclub.io/logo.png");
+    return response;
+  }
 }
