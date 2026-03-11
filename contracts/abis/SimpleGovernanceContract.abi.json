@@ -1,0 +1,44 @@
+{
+    "functions": [
+        {
+            "name": "createProposal",
+            "type": "Function",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [
+                {
+                    "name": "title",
+                    "type": "STRING"
+                },
+                {
+                    "name": "description",
+                    "type": "STRING"
+                },
+                {
+                    "name": "duration",
+                    "type": "UINT64"
+                }
+            ],
+            "outputs": [
+                {
+                    "name": "proposalId",
+                    "type": "UINT256"
+                }
+            ]
+        },
+        {
+            "name": "getProposalCount",
+            "type": "View",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [],
+            "outputs": [
+                {
+                    "name": "count",
+                    "type": "UINT256"
+                }
+            ]
+        }
+    ],
+    "events": []
+}

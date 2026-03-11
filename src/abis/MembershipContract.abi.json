@@ -1,0 +1,111 @@
+{
+  "functions": [
+    {
+      "name": "stake",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "amount",
+          "type": "uint256"
+        },
+        {
+          "name": "period",
+          "type": "uint64"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "success",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "unstake",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "success",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "getTier",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tier",
+          "type": "uint8"
+        }
+      ]
+    },
+    {
+      "name": "getVotingWeight",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "weight",
+          "type": "uint8"
+        }
+      ]
+    },
+    {
+      "name": "getStake",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amount",
+          "type": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "getTotalStaked",
+      "type": "function",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "total",
+          "type": "uint256"
+        }
+      ]
+    },
+    {
+      "name": "isMember",
+      "type": "function",
+      "inputs": [
+        {
+          "name": "address",
+          "type": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "isMember",
+          "type": "bool"
+        }
+      ]
+    }
+  ],
+  "events": []
+}

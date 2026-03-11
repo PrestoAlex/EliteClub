@@ -1,0 +1,126 @@
+{
+    "functions": [
+        {
+            "name": "testMethod",
+            "type": "Function",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [],
+            "outputs": [
+                {
+                    "name": "proposalId",
+                    "type": "UINT256"
+                }
+            ]
+        },
+        {
+            "name": "vote",
+            "type": "Function",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [
+                {
+                    "name": "proposalId",
+                    "type": "UINT256"
+                },
+                {
+                    "name": "voteOption",
+                    "type": "UINT8"
+                }
+            ],
+            "outputs": [
+                {
+                    "name": "success",
+                    "type": "BOOL"
+                }
+            ]
+        },
+        {
+            "name": "getProposalCount",
+            "type": "View",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [],
+            "outputs": [
+                {
+                    "name": "count",
+                    "type": "UINT256"
+                }
+            ]
+        },
+        {
+            "name": "getTotalVotes",
+            "type": "View",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [],
+            "outputs": [
+                {
+                    "name": "total",
+                    "type": "UINT256"
+                }
+            ]
+        },
+        {
+            "name": "getProposal",
+            "type": "View",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [
+                {
+                    "name": "proposalId",
+                    "type": "UINT256"
+                }
+            ],
+            "outputs": [
+                {
+                    "name": "creator",
+                    "type": "ADDRESS"
+                },
+                {
+                    "name": "createdAt",
+                    "type": "UINT256"
+                },
+                {
+                    "name": "endTime",
+                    "type": "UINT256"
+                },
+                {
+                    "name": "state",
+                    "type": "UINT8"
+                },
+                {
+                    "name": "votesFor",
+                    "type": "UINT256"
+                },
+                {
+                    "name": "votesAgainst",
+                    "type": "UINT256"
+                },
+                {
+                    "name": "votesAbstain",
+                    "type": "UINT256"
+                }
+            ]
+        },
+        {
+            "name": "executeProposal",
+            "type": "Function",
+            "payable": false,
+            "onlyOwner": false,
+            "inputs": [
+                {
+                    "name": "proposalId",
+                    "type": "UINT256"
+                }
+            ],
+            "outputs": [
+                {
+                    "name": "success",
+                    "type": "BOOL"
+                }
+            ]
+        }
+    ],
+    "events": []
+}

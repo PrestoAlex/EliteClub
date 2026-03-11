@@ -1,0 +1,9 @@
+{
+  "extends": "../asconfig.json",
+  "include": [
+    "./**/*"
+  ],
+  "exclude": [
+    "./node_modules/**/*"
+  ]
+}
